@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodDonate - Donor Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(135deg, #8B0000 0%, #B22222 100%);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(139,0,0,0.9), rgba(178,34,34,0.9)), url('https://images.unsplash.com/photo-1579154204601-01588f351e67?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 4rem 5%;
+            text-align: center;
+            color: white;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Donor Form Section */
+        .donor-form-section {
+            padding: 4rem 5%;
+            background: #f9f9f9;
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #8B0000;
+            font-size: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e1e1e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #8B0000;
+            box-shadow: 0 0 0 3px rgba(139,0,0,0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox-group input {
+            width: auto;
+        }
+
+        .submit-btn {
+            background: #8B0000;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: #B22222;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(139,0,0,0.3);
+        }
+
+        /* Donor List Section */
+        .donor-list-section {
+            padding: 4rem 5%;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid #8B0000;
+            background: transparent;
+            color: #8B0000;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #8B0000;
+            color: white;
+        }
+
+        .donor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .donor-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .donor-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .donor-header {
+            background: linear-gradient(135deg, #8B0000, #B22222);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .donor-avatar {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #8B0000;
+        }
+
+        .donor-body {
+            padding: 1.5rem;
+        }
+
+        .donor-info {
+            margin-bottom: 1rem;
+        }
+
+        .donor-info p {
+            margin-bottom: 0.5rem;
+            color: #666;
+        }
+
+        .donor-info i {
+            color: #8B0000;
+            width: 25px;
+            margin-right: 0.5rem;
+        }
+
+        .blood-badge {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: #8B0000;
+            color: white;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .contact-btn {
+            display: block;
+            text-align: center;
+            padding: 0.8rem;
+            background: #8B0000;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        .contact-btn:hover {
+            background: #B22222;
+        }
+
+        /* Eligibility Section */
+        .eligibility-section {
+            padding: 4rem 5%;
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+        }
+
+        .eligibility-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .eligibility-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .eligibility-card i {
+            font-size: 3rem;
+            color: #8B0000;
+            margin-bottom: 1rem;
+        }
+
+        .eligibility-card h3 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .eligibility-card p {
+            color: #666;
+        }
+
+        /* Footer */
+        footer {
+            background: #222;
+            color: white;
+            padding: 3rem 5% 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #8B0000;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #8B0000;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: #8B0000;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+            color: #ccc;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-tint"></i>
+            <span>BloodDonate</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="homepage.html">Home</a></li>
+            <li><a href="donarpage.html" class="active">Donors</a></li>
+            <li><a href="requestpage.html">Request</a></li>
+            <li><a href="service.html">Services</a></li>
+            <li><a href="aboutus.html">About</a></li>
+        </ul>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Blood Donors Directory</h1>
+        <p>Join our community of life-savers or find a donor near you</p>
+    </section>
+
+    <!-- Donor Registration Form -->
+    <section class="donor-form-section">
+        <div class="form-container">
+            <h2 class="form-title">Register as a Donor</h2>
+            <form>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bloodType">Blood Type</label>
+                        <select id="bloodType" required>
+                            <option value="">Select Blood Type</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" min="18" max="65" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <input type="text" id="address" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="state">State</label>
+                        <input type="text" id="state" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="zip">ZIP Code</label>
+                        <input type="text" id="zip" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="medicalHistory">Medical History (Optional)</label>
+                    <textarea id="medicalHistory" rows="3"></textarea>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">I confirm that I am eligible to donate blood and agree to the terms and conditions</label>
+                </div>
+
+                <button type="submit" class="submit-btn">Register as Donor</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Donor List -->
+    <section class="donor-list-section">
+        <h2 class="section-title" style="text-align: center; color: #8B0000; margin-bottom: 2rem;">Available Donors</h2>
+        
+        <div class="filters">
+            <button class="filter-btn active">All</button>
+            <button class="filter-btn">A+</button>
+            <button class="filter-btn">A-</button>
+            <button class="filter-btn">B+</button>
+            <button class="filter-btn">B-</button>
+            <button class="filter-btn">AB+</button>
+            <button class="filter-btn">AB-</button>
+            <button class="filter-btn">O+</button>
+            <button class="filter-btn">O-</button>
+        </div>
+
+        <div class="donor-grid">
+            <!-- Donor Card 1 -->
+            <div class="donor-card">
+                <div class="donor-header">
+                    <div class="donor-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>John Smith</h3>
+                    <span class="blood-badge">O+</span>
+                </div>
+                <div class="donor-body">
+                    <div class="donor-info">
+                        <p><i class="fas fa-map-marker-alt"></i> New York, NY</p>
+                        <p><i class="fas fa-phone"></i> +1 234 567 8901</p>
+                        <p><i class="fas fa-envelope"></i> john.smith@email.com</p>
+                        <p><i class="fas fa-calendar"></i> Last Donation: 2 months ago</p>
+                    </div>
+                    <a href="#" class="contact-btn">Contact Donor</a>
+                </div>
+            </div>
+
+            <!-- Donor Card 2 -->
+            <div class="donor-card">
+                <div class="donor-header">
+                    <div class="donor-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>Sarah Johnson</h3>
+                    <span class="blood-badge">A-</span>
+                </div>
+                <div class="donor-body">
+                    <div class="donor-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Los Angeles, CA</p>
+                        <p><i class="fas fa-phone"></i> +1 234 567 8902</p>
+                        <p><i class="fas fa-envelope"></i> sarah.j@email.com</p>
+                        <p><i class="fas fa-calendar"></i> Last Donation: 1 month ago</p>
+                    </div>
+                    <a href="#" class="contact-btn">Contact Donor</a>
+                </div>
+            </div>
+
+            <!-- Donor Card 3 -->
+            <div class="donor-card">
+                <div class="donor-header">
+                    <div class="donor-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>Michael Chen</h3>
+                    <span class="blood-badge">B+</span>
+                </div>
+                <div class="donor-body">
+                    <div class="donor-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Chicago, IL</p>
+                        <p><i class="fas fa-phone"></i> +1 234 567 8903</p>
+                        <p><i class="fas fa-envelope"></i> m.chen@email.com</p>
+                        <p><i class="fas fa-calendar"></i> Last Donation: 3 months ago</p>
+                    </div>
+                    <a href="#" class="contact-btn">Contact Donor</a>
+                </div>
+            </div>
+
+            <!-- Donor Card 4 -->
+            <div class="donor-card">
+                <div class="donor-header">
+                    <div class="donor-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>Emily Rodriguez</h3>
+                    <span class="blood-badge">AB+</span>
+                </div>
+                <div class="donor-body">
+                    <div class="donor-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Miami, FL</p>
+                        <p><i class="fas fa-phone"></i> +1 234 567 8904</p>
+                        <p><i class="fas fa-envelope"></i> emily.r@email.com</p>
+                        <p><i class="fas fa-calendar"></i> Last Donation: 2 weeks ago</p>
+                    </div>
+                    <a href="#" class="contact-btn">Contact Donor</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eligibility Criteria -->
+    <section class="eligibility-section">
+        <h2 class="section-title" style="text-align: center; color: #8B0000; margin-bottom: 3rem;">Donor Eligibility Criteria</h2>
+        <div class="eligibility-grid">
+            <div class="eligibility-card">
+                <i class="fas fa-id-card"></i>
+                <h3>Age</h3>
+                <p>Between 18 and 65 years old</p>
+            </div>
+            <div class="eligibility-card">
+                <i class="fas fa-weight"></i>
+                <h3>Weight</h3>
+                <p>Minimum 50 kg (110 lbs)</p>
+            </div>
+            <div class="eligibility-card">
+                <i class="fas fa-heart"></i>
+                <h3>Health</h3>
+                <p>Good general health</p>
+            </div>
+            <div class="eligibility-card">
+                <i class="fas fa-clock"></i>
+                <h3>Interval</h3>
+                <p>56 days between donations</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>BloodDonate</h3>
+                <p>Connecting donors with those in need, saving lives one drop at a time.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="homepage.html">Home</a>
+                <a href="donarpage.html">Donors</a>
+                <a href="requestpage.html">Request Blood</a>
+                <a href="service.html">Services</a>
+                <a href="aboutus.html">About Us</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Healthcare Ave, Medical City</p>
+                <p><i class="fas fa-phone"></i> +1 234 567 8900</p>
+                <p><i class="fas fa-envelope"></i> info@blooddonate.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Emergency</h3>
+                <p style="font-size: 1.5rem; color: #8B0000;">24/7 Helpline</p>
+                <p style="font-size: 2rem; font-weight: bold;">1-800-BLOOD</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 BloodDonate. All rights reserved. | Saving Lives Together</p>
+        </div>
+    </footer>
+</body>
+</html>

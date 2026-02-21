@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodDonate - Our Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(135deg, #8B0000 0%, #B22222 100%);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(139,0,0,0.9), rgba(178,34,34,0.9)), url('https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 5rem 5%;
+            text-align: center;
+            color: white;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .page-header p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease 0.2s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        /* Services Intro */
+        .services-intro {
+            padding: 4rem 5%;
+            text-align: center;
+            background: #f9f9f9;
+        }
+
+        .services-intro h2 {
+            font-size: 2.5rem;
+            color: #8B0000;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .services-intro h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: #8B0000;
+        }
+
+        .services-intro p {
+            max-width: 800px;
+            margin: 2rem auto 0;
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Main Services Section */
+        .main-services {
+            padding: 4rem 5%;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            border: 1px solid #f0f0f0;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(139,0,0,0.15);
+        }
+
+        .service-icon {
+            background: linear-gradient(135deg, #8B0000, #B22222);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            font-size: 4rem;
+        }
+
+        .service-content {
+            padding: 2rem;
+        }
+
+        .service-content h3 {
+            font-size: 1.8rem;
+            color: #8B0000;
+            margin-bottom: 1rem;
+        }
+
+        .service-content p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .service-features li {
+            margin-bottom: 0.8rem;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .service-features i {
+            color: #8B0000;
+            width: 20px;
+        }
+
+        .service-btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: #8B0000;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .service-btn:hover {
+            background: #B22222;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(139,0,0,0.3);
+        }
+
+        /* Emergency Services */
+        .emergency-services {
+            background: linear-gradient(135deg, #ff6b6b, #ff4757);
+            padding: 4rem 5%;
+            color: white;
+        }
+
+        .emergency-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .emergency-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .emergency-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .emergency-contact {
+            background: rgba(255,255,255,0.2);
+            padding: 2rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .emergency-contact h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .emergency-phone {
+            font-size: 2.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .emergency-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .emergency-stat {
+            text-align: center;
+        }
+
+        .emergency-stat .number {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .emergency-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Additional Services */
+        .additional-services {
+            padding: 4rem 5%;
+            background: #f9f9f9;
+        }
+
+        .additional-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 3rem auto 0;
+        }
+
+        .additional-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .additional-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(139,0,0,0.1);
+        }
+
+        .additional-card i {
+            font-size: 3rem;
+            color: #8B0000;
+            margin-bottom: 1rem;
+        }
+
+        .additional-card h3 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .additional-card p {
+            color: #666;
+        }
+
+        /* Process Section */
+        .process-section {
+            padding: 4rem 5%;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1579684385127-6ef9887877a9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+        }
+
+        .process-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .process-timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: #8B0000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+            border: 3px solid white;
+            position: relative;
+            z-index: 2;
+        }
+
+        .process-step h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .process-step p {
+            color: #ccc;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            padding: 4rem 5%;
+        }
+
+        .pricing-note {
+            text-align: center;
+            color: #8B0000;
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            font-weight: 600;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card.featured {
+            transform: scale(1.05);
+            border: 2px solid #8B0000;
+            box-shadow: 0 15px 40px rgba(139,0,0,0.2);
+        }
+
+        .pricing-card.featured:before {
+            content: 'Most Popular';
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: #8B0000;
+            color: white;
+            padding: 0.5rem 3rem;
+            transform: rotate(45deg);
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .pricing-header {
+            margin-bottom: 2rem;
+        }
+
+        .pricing-header i {
+            font-size: 3rem;
+            color: #8B0000;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-header h3 {
+            font-size: 1.8rem;
+            color: #333;
+        }
+
+        .pricing-price {
+            font-size: 2.5rem;
+            color: #8B0000;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-price small {
+            font-size: 1rem;
+            color: #666;
+            font-weight: normal;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features li {
+            margin-bottom: 0.8rem;
+            color: #666;
+        }
+
+        .pricing-features i {
+            color: #8B0000;
+            margin-right: 0.5rem;
+        }
+
+        .pricing-btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: #8B0000;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .pricing-btn:hover {
+            background: #B22222;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 4rem 5%;
+            background: #f9f9f9;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 3rem auto 0;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: #f5f5f5;
+            color: #8B0000;
+        }
+
+        .faq-question i {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-question.active i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: #f9f9f9;
+            color: #666;
+        }
+
+        .faq-answer.show {
+            padding: 0 1.5rem 1.5rem;
+            max-height: 200px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 4rem 5%;
+            text-align: center;
+            background: linear-gradient(135deg, #8B0000, #B22222);
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .cta-btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .cta-btn-primary {
+            background: white;
+            color: #8B0000;
+        }
+
+        .cta-btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .cta-btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .cta-btn-secondary:hover {
+            background: white;
+            color: #8B0000;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: #222;
+            color: white;
+            padding: 3rem 5% 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #8B0000;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #8B0000;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: #8B0000;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+            color: #ccc;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .emergency-container {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .pricing-card.featured:hover {
+                transform: translateY(-10px);
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-btn {
+                width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-tint"></i>
+            <span>BloodDonate</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="homepage.html">Home</a></li>
+            <li><a href="donarpage.html">Donors</a></li>
+            <li><a href="requestpage.html">Request</a></li>
+            <li><a href="service.html" class="active">Services</a></li>
+            <li><a href="aboutus.html">About</a></li>
+        </ul>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Our Services</h1>
+        <p>Comprehensive blood donation and management services to save lives</p>
+    </section>
+
+    <!-- Services Intro -->
+    <section class="services-intro">
+        <h2>What We Offer</h2>
+        <p>From emergency blood delivery to regular donation camps, we provide a complete range of services to ensure that no life is lost due to lack of blood.</p>
+    </section>
+
+    <!-- Main Services -->
+    <section class="main-services">
+        <div class="services-grid">
+            <!-- Service 1: Blood Donation -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-hand-holding-heart"></i>
+                </div>
+                <div class="service-content">
+                    <h3>Blood Donation</h3>
+                    <p>Regular and voluntary blood donation services with state-of-the-art facilities and trained professionals.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> Safe and hygienic environment</li>
+                        <li><i class="fas fa-check-circle"></i> Professional medical staff</li>
+                        <li><i class="fas fa-check-circle"></i> Post-donation care</li>
+                        <li><i class="fas fa-check-circle"></i> Digital donor cards</li>
+                    </ul>
+                    <a href="donarpage.html" class="service-btn">Become a Donor</a>
+                </div>
+            </div>
+
+            <!-- Service 2: Blood Request -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-tint"></i>
+                </div>
+                <div class="service-content">
+                    <h3>Blood Request</h3>
+                    <p>Quick and efficient blood request processing with our extensive donor network and partner hospitals.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> 24/7 request processing</li>
+                        <li><i class="fas fa-check-circle"></i> Emergency blood delivery</li>
+                        <li><i class="fas fa-check-circle"></i> Blood type matching</li>
+                        <li><i class="fas fa-check-circle"></i> Hospital coordination</li>
+                    </ul>
+                    <a href="requestpage.html" class="service-btn">Request Blood</a>
+                </div>
+            </div>
+
+            <!-- Service 3: Blood Bank -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-hospital"></i>
+                </div>
+                <div class="service-content">
+                    <h3>Blood Bank Services</h3>
+                    <p>State-of-the-art blood storage facilities with advanced preservation technology and quality control.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> Temperature-controlled storage</li>
+                        <li><i class="fas fa-check-circle"></i> Component separation</li>
+                        <li><i class="fas fa-check-circle"></i> 24/7 availability</li>
+                        <li><i class="fas fa-check-circle"></i> Quality testing</li>
+                    </ul>
+                    <a href="#" class="service-btn">Learn More</a>
+                </div>
+            </div>
+
+            <!-- Service 4: Emergency Response -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-ambulance"></i>
+                </div>
+                <div class="service-content">
+                    <h3>Emergency Response</h3>
+                    <p>Rapid response team for emergency blood requirements with dedicated vehicles and staff.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> 30-minute response time</li>
+                        <li><i class="fas fa-check-circle"></i> Dedicated emergency line</li>
+                        <li><i class="fas fa-check-circle"></i> GPS-tracked vehicles</li>
+                        <li><i class="fas fa-check-circle"></i> Trained emergency staff</li>
+                    </ul>
+                    <a href="#" class="service-btn">Call Emergency</a>
+                </div>
+            </div>
+
+            <!-- Service 5: Donor Management -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-users-cog"></i>
+                </div>
+                <div class="service-content">
+                    <h3>Donor Management</h3>
+                    <p>Comprehensive donor database management with scheduling, reminders, and health tracking.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> Donor profiles</li>
+                        <li><i class="fas fa-check-circle"></i> Donation history</li>
+                        <li><i class="fas fa-check-circle"></i> Automated reminders</li>
+                        <li><i class="fas fa-check-circle"></i> Health tracking</li>
+                    </ul>
+                    <a href="donarpage.html" class="service-btn">Register Now</a>
+                </div>
+            </div>
+
+            <!-- Service 6: Health Checkups -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-stethoscope"></i>
+                </div>
+                <div class="service-content">
+                    <h3>Health Checkups</h3>
+                    <p>Free basic health checkups for donors including blood pressure, hemoglobin, and general wellness.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> Free health screening</li>
+                        <li><i class="fas fa-check-circle"></i> Blood pressure check</li>
+                        <li><i class="fas fa-check-circle"></i> Hemoglobin test</li>
+                        <li><i class="fas fa-check-circle"></i> Wellness consultation</li>
+                    </ul>
+                    <a href="#" class="service-btn">Book Appointment</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Services -->
+    <section class="emergency-services">
+        <div class="emergency-container">
+            <div class="emergency-content">
+                <h2>🚨 Emergency Blood Services</h2>
+                <p>When every second counts, we're here to help. Our emergency response team is available 24/7 to handle urgent blood requirements.</p>
+                <div class="emergency-contact">
+                    <h3>Emergency Helpline</h3>
+                    <div class="emergency-phone">1-800-BLOOD-NOW</div>
+                    <p>Available 24 hours a day, 7 days a week</p>
+                    <div class="emergency-stats">
+                        <div class="emergency-stat">
+                            <div class="number">15 min</div>
+                            <div>Avg Response</div>
+                        </div>
+                        <div class="emergency-stat">
+                            <div class="number">500+</div>
+                            <div>Emergencies Handled</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="emergency-image">
+                <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Emergency Services">
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Services -->
+    <section class="additional-services">
+        <h2 class="section-title" style="text-align: center; color: #8B0000;">Additional Services</h2>
+        <p class="section-subtitle" style="text-align: center; color: #666; max-width: 700px; margin: 1rem auto 0;">Beyond blood donation, we offer these valuable services</p>
+        
+        <div class="additional-grid">
+            <div class="additional-card">
+                <i class="fas fa-calendar-check"></i>
+                <h3>Donation Camps</h3>
+                <p>Organize blood donation camps at your location with our mobile units</p>
+            </div>
+            <div class="additional-card">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <h3>Awareness Programs</h3>
+                <p>Educational sessions on the importance of blood donation</p>
+            </div>
+            <div class="additional-card">
+                <i class="fas fa-truck"></i>
+                <h3>Free Pickup</h3>
+                <p>Free pickup service for donors who can't visit our centers</p>
+            </div>
+            <div class="additional-card">
+                <i class="fas fa-award"></i>
+                <h3>Donor Recognition</h3>
+                <p>Recognition programs for regular and voluntary donors</p>
+            </div>
+            <div class="additional-card">
+                <i class="fas fa-flask"></i>
+                <h3>Blood Testing</h3>
+                <p>Comprehensive blood testing and screening services</p>
+            </div>
+            <div class="additional-card">
+                <i class="fas fa-phone-alt"></i>
+                <h3>24/7 Support</h3>
+                <p>Round-the-clock customer support for all your queries</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section">
+        <h2>Our Service Process</h2>
+        <div class="process-timeline">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <h3>Register</h3>
+                <p>Create your account as a donor or requester</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <h3>Verify</h3>
+                <p>Complete verification process</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <h3>Connect</h3>
+                <p>Connect with donors or recipients</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <h3>Donate/Receive</h3>
+                <p>Complete the blood donation or receive process</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">5</div>
+                <h3>Follow-up</h3>
+                <p>Post-donation care and follow-up</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section">
+        <h2 class="section-title" style="text-align: center; color: #8B0000;">Service Packages</h2>
+        <p class="pricing-note">All blood donation services are completely FREE for donors</p>
+        
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="pricing-header">
+                    <i class="fas fa-user"></i>
+                    <h3>Individual</h3>
+                </div>
+                <div class="pricing-price">
+                    Free
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Blood donation</li>
+                    <li><i class="fas fa-check"></i> Basic health checkup</li>
+                    <li><i class="fas fa-check"></i> Donor certificate</li>
+                    <li><i class="fas fa-check"></i> Digital donor card</li>
+                    <li><i class="fas fa-times"></i> Priority emergency service</li>
+                    <li><i class="fas fa-times"></i> Free pickup</li>
+                </ul>
+                <a href="donarpage.html" class="pricing-btn">Register Now</a>
+            </div>
+
+            <div class="pricing-card featured">
+                <div class="pricing-header">
+                    <i class="fas fa-building"></i>
+                    <h3>Hospital Partner</h3>
+                </div>
+                <div class="pricing-price">
+                    Custom
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Priority blood allocation</li>
+                    <li><i class="fas fa-check"></i> Dedicated account manager</li>
+                    <li><i class="fas fa-check"></i> Emergency response</li>
+                    <li><i class="fas fa-check"></i> Blood bank access</li>
+                    <li><i class="fas fa-check"></i> Staff training</li>
+                    <li><i class="fas fa-check"></i> 24/7 support</li>
+                </ul>
+                <a href="#" class="pricing-btn">Contact Sales</a>
+            </div>
+
+            <div class="pricing-card">
+                <div class="pricing-header">
+                    <i class="fas fa-users"></i>
+                    <h3>Corporate</h3>
+                </div>
+                <div class="pricing-price">
+                    Custom
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> On-site donation camps</li>
+                    <li><i class="fas fa-check"></i> Employee health checkups</li>
+                    <li><i class="fas fa-check"></i> Awareness sessions</li>
+                    <li><i class="fas fa-check"></i> Corporate recognition</li>
+                    <li><i class="fas fa-check"></i> Flexible scheduling</li>
+                    <li><i class="fas fa-check"></i> Impact reports</li>
+                </ul>
+                <a href="#" class="pricing-btn">Get Quote</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <h2 class="section-title" style="text-align: center; color: #8B0000;">Frequently Asked Questions</h2>
+        
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Is blood donation really free?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Yes, blood donation is completely free for all donors. We believe in voluntary, unpaid blood donation to ensure the safety and ethical standards of blood transfusion.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>How long does the donation process take?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    The entire process typically takes about 45-60 minutes. This includes registration, health screening, actual donation (which takes only 8-10 minutes), and post-donation rest.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>How often can I donate blood?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    For whole blood donation, you can donate every 56 days (about 8 weeks). This allows your body to replenish the blood cells and iron stores.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Do you provide emergency services at night?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Yes, our emergency services are available 24/7. You can reach our emergency helpline at 1-800-BLOOD-NOW at any time for urgent blood requirements.
+                </div>
+            </div>
+
+            <div class="

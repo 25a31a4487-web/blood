@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodDonate - Request Blood</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(135deg, #8B0000 0%, #B22222 100%);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(139,0,0,0.9), rgba(178,34,34,0.9)), url('https://images.unsplash.com/photo-1581595219315-a187dd40c322?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 4rem 5%;
+            text-align: center;
+            color: white;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Emergency Banner */
+        .emergency-banner {
+            background: linear-gradient(135deg, #ff6b6b, #ff4757);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin: 2rem 5%;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(255,71,87,0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.02);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .emergency-banner h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .emergency-banner .phone {
+            font-size: 2.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        /* Request Form Section */
+        .request-form-section {
+            padding: 4rem 5%;
+            background: #f9f9f9;
+        }
+
+        .form-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #8B0000;
+            font-size: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e1e1e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #8B0000;
+            box-shadow: 0 0 0 3px rgba(139,0,0,0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .urgency-high {
+            border-left: 4px solid #ff4757;
+            padding-left: 1rem;
+            background: #fff5f5;
+        }
+
+        .submit-btn {
+            background: #8B0000;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: #B22222;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(139,0,0,0.3);
+        }
+
+        /* Active Requests Section */
+        .active-requests {
+            padding: 4rem 5%;
+        }
+
+        .request-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .request-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .request-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .request-card.urgent {
+            border: 2px solid #ff4757;
+            animation: borderPulse 1.5s infinite;
+        }
+
+        @keyframes borderPulse {
+            0% {
+                border-color: #ff4757;
+            }
+            50% {
+                border-color: #ff6b6b;
+            }
+            100% {
+                border-color: #ff4757;
+            }
+        }
+
+        .urgent-tag {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #ff4757;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .request-header {
+            background: linear-gradient(135deg, #8B0000, #B22222);
+            color: white;
+            padding: 1.5rem;
+        }
+
+        .request-header h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .request-body {
+            padding: 1.5rem;
+        }
+
+        .request-info {
+            margin-bottom: 1rem;
+        }
+
+        .request-info p {
+            margin-bottom: 0.8rem;
+            color: #666;
+        }
+
+        .request-info i {
+            color: #8B0000;
+            width: 25px;
+            margin-right: 0.5rem;
+        }
+
+        .blood-request-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: #8B0000;
+            color: white;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .hospital-name {
+            font-weight: bold;
+            color: #8B0000;
+        }
+
+        .response-btn {
+            display: block;
+            text-align: center;
+            padding: 0.8rem;
+            background: #8B0000;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .response-btn:hover {
+            background: #B22222;
+        }
+
+        /* Need Help Section */
+        .need-help {
+            padding: 4rem 5%;
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+            text-align: center;
+        }
+
+        .help-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 3rem auto 0;
+        }
+
+        .help-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .help-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .help-card i {
+            font-size: 3rem;
+            color: #8B0000;
+            margin-bottom: 1rem;
+        }
+
+        .help-card h3 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .help-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .help-link {
+            color: #8B0000;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .help-link:hover {
+            color: #B22222;
+        }
+
+        /* Footer */
+        footer {
+            background: #222;
+            color: white;
+            padding: 3rem 5% 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #8B0000;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #8B0000;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: #8B0000;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+            color: #ccc;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .form-row,
+            .form-row-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .emergency-banner .phone {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-tint"></i>
+            <span>BloodDonate</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="homepage.html">Home</a></li>
+            <li><a href="donarpage.html">Donors</a></li>
+            <li><a href="requestpage.html" class="active">Request</a></li>
+            <li><a href="service.html">Services</a></li>
+            <li><a href="aboutus.html">About</a></li>
+        </ul>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Request Blood</h1>
+        <p>Submit a blood request and connect with donors in your area</p>
+    </section>
+
+    <!-- Emergency Banner -->
+    <div class="emergency-banner">
+        <h2>🚨 EMERGENCY BLOOD REQUIREMENT 🚨</h2>
+        <p>For immediate blood requirement, call our 24/7 helpline</p>
+        <div class="phone">1-800-BLOOD-NOW</div>
+    </div>
+
+    <!-- Request Form -->
+    <section class="request-form-section">
+        <div class="form-container">
+            <h2 class="form-title">Blood Request Form</h2>
+            <form>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="patientName">Patient Name</label>
+                        <input type="text" id="patientName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="relation">Relation to Patient</label>
+                        <select id="relation" required>
+                            <option value="">Select</option>
+                            <option value="self">Self</option>
+                            <option value="family">Family Member</option>
+                            <option value="friend">Friend</option>
+                            <option value="hospital">Hospital Staff</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bloodGroup">Blood Group Needed</label>
+                        <select id="bloodGroup" required>
+                            <option value="">Select Blood Group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="units">Units Required</label>
+                        <input type="number" id="units" min="1" max="10" value="1" required>
+                    </div>
+                </div>
+
+                <div class="form-group urgency-high">
+                    <label for="urgency">Urgency Level</label>
+                    <select id="urgency" required>
+                        <option value="normal">Normal (Within 48 hours)</option>
+                        <option value="urgent">Urgent (Within 24 hours)</option>
+                        <option value="emergency">Emergency (Within 6 hours)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="hospital">Hospital Name</label>
+                    <input type="text" id="hospital" required>
+                </div>
+
+                <div class="form-row-3">
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="state">State</label>
+                        <input type="text" id="state" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="zip">ZIP Code</label>
+                        <input type="text" id="zip" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contactPerson">Contact Person Name</label>
+                        <input type="text" id="contactPerson" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactPhone">Contact Phone</label>
+                        <input type="tel" id="contactPhone" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactEmail">Contact Email</label>
+                    <input type="email" id="contactEmail" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="additionalInfo">Additional Information</label>
+                    <textarea id="additionalInfo" rows="3" placeholder="Any specific requirements or instructions..."></textarea>
+                </div>
+
+                <div class="form-group checkbox-group" style="display: flex; align-items: center; gap: 0.5rem;">
+                    <input type="checkbox" id="confirm" required>
+                    <label for="confirm">I confirm that this is a genuine blood requirement</label>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Blood Request</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Active Blood Requests -->
+    <section class="active-requests">
+        <h2 class="section-title" style="text-align: center; color: #8B0000; margin-bottom: 3rem;">Active Blood Requests</h2>
+        
+        <div class="request-grid">
+            <!-- Urgent Request -->
+            <div class="request-card urgent">
+                <span class="urgent-tag">URGENT</span>
+                <div class="request-header">
+                    <h3>City General Hospital</h3>
+                    <p>Patient: James Wilson</p>
+                </div>
+                <div class="request-body">
+                    <span class="blood-request-badge">O-</span>
+                    <div class="request-info">
+                        <p><i class="fas fa-tint"></i> Units Needed: 3</p>
+                        <p><i class="fas fa-map-marker-alt"></i> <span class="hospital-name">City General Hospital</span></p>
+                        <p><i class="fas fa-city"></i> New York, NY</p>
+                        <p><i class="fas fa-clock"></i> Needed by: Today, 8:00 PM</p>
+                        <p><i class="fas fa-user"></i> Contact: Sarah Wilson</p>
+                        <p><i class="fas fa-phone"></i> +1 234 567 8910</p>
+                    </div>
+                    <button class="response-btn">I Can Donate</button>
+                </div>
+            </div>
+
+            <!-- Regular Request -->
+            <div class="request-card">
+                <div class="request-header">
+                    <h3>Memorial Medical Center</h3>
+                    <p>Patient: Maria Garcia</p>
+                </div>
+                <div class="request-body">
+                    <span class="blood-request-badge">A+</span>
+                    <div class="request-info">
+                        <p><i class="fas fa-tint"></i> Units Needed: 2</p>
+                        <p><i class="fas fa-map-marker-alt"></i> <span class="hospital-name">Memorial Medical Center</span></p>
+                        <p><i class="fas fa-city"></i> Los Angeles, CA</p>
+                        <p><i class="fas fa-clock"></i> Needed by: Tomorrow, 10:00 AM</p>
+                        <p><i class="fas fa-user"></i> Contact: Dr. Martinez</p>
+                        <p><i class="fas fa-phone"></i> +1 234 567 8911</p>
+                    </div>
+                    <button class="response-btn">I Can Donate</button>
+                </div>
+            </div>
+
+            <!-- Urgent Request -->
+            <div class="request-card urgent">
+                <span class="urgent-tag">URGENT</span>
+                <div class="request-header">
+                    <h3>Children's Hospital</h3>
+                    <p>Patient: Emily Chen (Age 7)</p>
+                </div>
+                <div class="request-body">
+                    <span class="blood-request-badge">B-</span>
+                    <div class="request-info">
+                        <p><i class="fas fa-tint"></i> Units Needed: 2</p>
+                        <p><i class="fas fa-map-marker-alt"></i> <span class="hospital-name">Children's Hospital</span></p>
+                        <p><i class="fas fa-city"></i> Chicago, IL</p>
+                        <p><i class="fas fa-clock"></i> Needed by: Today, 11:00 PM</p>
+                        <p><i class="fas fa-user"></i> Contact: Nurse Thompson</p>
+                        <p><i class="fas fa-phone"></i> +1 234 567 8912</p>
+                    </div>
+                    <button class="response-btn">I Can Donate</button>
+                </div>
+            </div>
+
+            <!-- Regular Request -->
+            <div class="request-card">
+                <div class="request-header">
+                    <h3>University Hospital</h3>
+                    <p>Patient: Robert Brown</p>
+                </div>
+                <div class="request-body">
+                    <span class="blood-request-badge">AB+</span>
+                    <div class="request-info">
+                        <p><i class="fas fa-tint"></i> Units Needed: 1</p>
+                        <p><i class="fas fa-map-marker-alt"></i> <span class="hospital-name">University Hospital</span></p>
+                        <p><i class="fas fa-city"></i> Houston, TX</p>
+                        <p><i class="fas fa-clock"></i> Needed by: Tomorrow, 2:00 PM</p>
+                        <p><i class="fas fa-user"></i> Contact: Lisa Brown</p>
+                        <p><i class="fas fa-phone"></i> +1 234 567 8913</p>
+                    </div>
+                    <button class="response-btn">I Can Donate</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Need Help Section -->
+    <section class="need-help">
+        <h2 class="section-title" style="color: #8B0000; margin-bottom: 2rem;">Need Help?</h2>
+        <p style="max-width: 800px; margin: 0 auto; color: #666;">We're here to assist you with your blood requirement 24/7</p>
+        
+        <div class="help-options">
+            <div class="help-card">
+                <i class="fas fa-phone-alt"></i>
+                <h3>Call Us</h3>
+                <p>Our helpline is available 24/7 for emergency blood requirements</p>
+                <a href="tel:1-800-BLOOD" class="help-link">1-800-BLOOD</a>
+            </div>
+            <div class="help-card">
+                <i class="fas fa-comments"></i>
+                <h3>Live Chat</h3>
+                <p>Chat with our support team for immediate assistance</p>
+                <a href="#" class="help-link">Start Chat</a>
+            </div>
+            <div class="help-card">
+                <i class="fas fa-envelope"></i>
+                <h3>Email</h3>
+                <p>Send us an email and we'll respond within 30 minutes</p>
+                <a href="mailto:emergency@blooddonate.com" class="help-link">emergency@blooddonate.com</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>BloodDonate</h3>
+                <p>Connecting donors with those in need, saving lives one drop at a time.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="homepage.html">Home</a>
+                <a href="donarpage.html">Donors</a>
+                <a href="requestpage.html">Request Blood</a>
+                <a href="service.html">Services</a>
+                <a href="aboutus.html">About Us</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Healthcare Ave, Medical City</p>
+                <p><i class="fas fa-phone"></i> +1 234 567 8900</p>
+                <p><i class="fas fa-envelope"></i> info@blooddonate.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Emergency</h3>
+                <p style="font-size: 1.5rem; color: #8B0000;">24/7 Helpline</p>
+                <p style="font-size: 2rem; font-weight: bold;">1-800-BLOOD</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 BloodDonate. All rights reserved. | Saving Lives Together</p>
+        </div>
+    </footer>
+</body>
+</html>
